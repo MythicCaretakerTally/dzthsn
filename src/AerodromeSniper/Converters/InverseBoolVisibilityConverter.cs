@@ -1,0 +1,15 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+using System.Globalization;
+using System.Windows;
+using System.Windows.Data;
+
+namespace AerodromeSniper.Converters;
+
+public class InverseBoolVisibilityConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        => value is true ? Visibility.Collapsed : Visibility.Visible;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
